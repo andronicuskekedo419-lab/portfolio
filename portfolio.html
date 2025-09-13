@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>YourName • Logo Portfolio</title>
+  <meta name="description" content="Logo portfolio — clean, modern logo samples." />
+
+  <!-- Internal CSS -->
+  <style>
+    :root{
+      --bg:#0f1724;         /* page background */
+      --card:#0b1220;       /* card background */
+      --muted:#9aa6b2;
+      --accent:#20c997;     /* accent color */
+      --white:#f8fafc;
+      --glass: rgba(255,255,255,0.03);
+      --radius:16px;
+      --maxw:1100px;
+      --gap:18px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, #041022 0%, var(--bg) 100%);
+      color:var(--white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px 20px;
+      display:flex;
+      justify-content:center;
+      font-size:16px;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+    }
+
+    /* Header / Nav */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:var(--white);
+    }
+    .logo-mark{
+      width:44px;
+      height:44px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#0ea5a0);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#042027;
+      box-shadow:0 6px 18px rgba(2,6,23,0.6);
+      flex:0 0 44px;
+    }
+    nav{display:flex;gap:12px; align-items:center;}
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      padding:8px 12px;
+      border-radius:10px;
+      font-weight:600;
+      font-size:14px;
+    }
+    nav a.cta{
+      background:var(--accent);
+      color:#042027;
+      padding:8px 14px;
+    }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:20px;
+      align-items:center;
+      margin-bottom:26px;
+    }
+    .hero-inner{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:var(--radius);
+      padding:20px;
+      display:flex;
+      gap:20px;
+      align-items:center;
+      box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+      backdrop-filter: blur(6px);
+    }
+    .hero-left{flex:1}
+    .hero h1{
+      margin:0 0 8px 0;
+      font-size:24px;
+      letter-spacing:-0.4px;
+    }
+    .hero p{margin:0;color:var(--muted)}
+    .hero-actions{display:flex; gap:12px; margin-top:12px;}
+    .btn{
+      border:0;
+      background:var(--glass);
+      color:var(--white);
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      font-size:14px;
+    }
+    .btn.primary{background:var(--accent); color:#042027}
+    .hero-preview{
+      width:120px;
+      height:120px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#042027, #08343a);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--white);
+      font-weight:800;
+      font-size:22px;
+      box-shadow:0 10px 30px rgba(2,6,23,0.5);
+      flex:0 0 120px;
+    }
+
+    /* Portfolio grid */
+    section.portfolio{
+      margin-top:10px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:var(--gap);
+    }
+    .card{
+      background:var(--card);
+      border-radius:14px;
+      padding:14px;
+      transition:transform .18s ease, box-shadow .18s ease;
+      cursor:pointer;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height:160px;
+      align-items:flex-start;
+    }
+    .card:hover{ transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,0.6);}
+    .thumb{
+      width:100%;
+      height:100px;
+      border-radius:10px;
+      background:linear-gradient(180deg,#061426, #0b1a26);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--muted);
+      font-weight:700;
+      font-size:18px;
+    }
+    .meta{ display:flex; justify-content:space-between; width:100%; align-items:center; gap:8px;}
+    .title{font-weight:700; font-size:15px}
+    .tag{color:var(--muted); font-size:13px}
+
+    /* About + contact */
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:20px;
+      margin-top:22px;
+    }
+    .about{
+      background:var(--card);
+      border-radius:14px;
+      padding:18px;
+    }
+    form.contact{
+      background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);
+      padding:14px;
+      border-radius:14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .field{display:flex; flex-direction:column; gap:6px;}
+    label{font-size:13px; color:var(--muted)}
+    input[type="text"], input[type="email"], textarea{
+      padding:10px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      background:rgba(255,255,255,0.02);
+      color:var(--white);
+      outline:none;
+      font-size:14px;
+    }
+    textarea{min-height:100px; resize:vertical; }
+    .muted {color:var(--muted); font-size:13px}
+
+    footer{ margin-top:28px; color:var(--muted); font-size:13px; text-align:center; }
+
+    /* Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:60;
+      background:linear-gradient(180deg, rgba(2,4,10,0.6), rgba(2,4,10,0.85));
+      padding:30px;
+    }
+    .modal.open{ display:flex; }
+    .modal-card{
+      width:100%;
+      max-width:880px;
+      border-radius:12px;
+      overflow:hidden;
+      background:linear-gradient(180deg,#061322,#071726);
+      box-shadow:0 30px 80px rgba(0,0,0,0.7);
+    }
+    .modal-head{ display:flex; align-items:center; justify-content:space-between; padding:14px 18px; border-bottom:1px solid rgba(255,255,255,0.03);}
+    .modal-body{ padding:18px; display:grid; grid-template-columns: 1fr 300px; gap:16px; align-items:start; }
+    .modal-img{ background:linear-gradient(180deg,#071b24,#08232b); height:320px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--muted); font-weight:800; font-size:24px;}
+    .modal-meta{ color:var(--muted); }
+    .close{ background:transparent; border:0; color:var(--muted); font-weight:800; font-size:18px; cursor:pointer; }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .grid{ grid-template-columns: repeat(2,1fr); }
+      .split{ grid-template-columns: 1fr; }
+      .modal-body{ grid-template-columns:1fr; }
+      .hero{ grid-template-columns:1fr; }
+    }
+    @media (max-width:620px){
+      .grid{ grid-template-columns: 1fr; }
+      header{ flex-direction:column; align-items:flex-start; gap:12px; }
+      .hero-preview{ width:96px; height:96px; font-size:18px; flex:0 0 96px; }
+      .logo-mark{ width:38px; height:38px; font-size:14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <header>
+      <a class="brand" href="#" onclick="event.preventDefault()">
+        <div class="logo-mark" aria-hidden="true">CD</div>
+        <div>
+          <div style="font-weight:800">Carmillia Designs</div>
+          <div style="font-size:12px;color:var(--muted)">Logo & brand identity</div>
+        </div>
+      </a>
+      <nav>
+        <a href="#portfolio">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="cta">Get Sample</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-inner" role="region" aria-label="Introduction">
+          <div class="hero-left">
+            <h1 id="hero-title">Logo & Brand Identity Samples</h1>
+            <p>I design clean, professional logos for businesses and security firms. Click any sample to preview — I can send a full-resolution sample on request.</p>
+            <div class="hero-actions">
+              <button class="btn primary" id="view-work">View Work</button>
+              <button class="btn" id="send-sample">Request Sample</button>
+            </div>
+          </div>
+          <div class="hero-preview" aria-hidden="true">BS</div>
+        </div>
+      </section>
+
+      <!-- PORTFOLIO -->
+      <section id="portfolio" class="portfolio" aria-labelledby="portfolio-title">
+        <h2 id="portfolio-title" style="margin:10px 0 12px 0">Selected Logos</h2>
+        <div class="grid" id="grid">
+          <!-- Cards inserted by JS -->
+        </div>
+      </section>
+
+      <!-- ABOUT + CONTACT -->
+      <div class="split" style="margin-bottom:8px;">
+        <div class="about" id="about">
+          <h3 style="margin-top:0;">About</h3>
+          <p class="muted">Hello — I'm a logo designer focused on simple, trusted brand marks that work across print and digital. I create concepts, present mockups, and can deliver source files (AI / SVG / PNG) after approval.</p>
+          <ul style="margin-top:12px;color:var(--muted);padding-left:18px;">
+            <li>Logo concepts & variations</li>
+            <li>Brand marks for security firms and corporate clients</li>
+            <li>Fast turnaround & clear pricing</li>
+          </ul>
+          <p style="margin-top:12px" class="muted">Pro tip: When contacting a security firm like Black Swan, include a short note about why the mark fits their brand (strength, protection, clarity).</p>
+        </div>
+
+        <aside>
+          <form id="contact" class="contact" aria-label="Contact form">
+            <div style="display:flex; justify-content:space-between; gap:8px;">
+              <div style="flex:1" class="field">
+                <label for="name">Your Name</label>
+                <input id="name" type="text" placeholder="e.g., John Doe">
+              </div>
+              <div style="flex:1" class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="you@email.com">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">Message (optional)</label>
+              <textarea id="message" placeholder="Write a short note or request a sample..."></textarea>
+            </div>
+
+            <div style="display:flex; gap:8px; justify-content:flex-end;">
+              <button type="button" class="btn" id="clear">Clear</button>
+              <button type="submit" class="btn primary">Send Request</button>
+            </div>
+            <div id="contact-feedback" class="muted" aria-live="polite" style="margin-top:8px"></div>
+          </form>
+        </aside>
+      </div>
+
+      <footer>
+        <div>Made with care • Carmillia Designs</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal for viewing sample -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <div class="modal-head">
+        <div style="font-weight:800">Logo Preview</div>
+        <button class="close" id="modal-close" aria-label="Close preview">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-img" id="modal-img">Logo</div>
+        <div class="modal-meta">
+          <h4 id="modal-title" style="margin:0 0 8px 0">Title</h4>
+          <p class="muted" id="modal-desc">Description</p>
+          <div style="margin-top:12px;display:flex;gap:8px;">
+            <button class="btn" id="download-sample">Download PNG</button>
+            <button class="btn primary" id="request-sample">Send Sample to Client</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Internal JavaScript (responsive + interactive) -->
+  <script>
+    /* ==========
+       Data (replace these with your real items)
+       ========= */
+    const portfolioItems = [
+      { id: 'logo-01', title: 'Aegis Mark', tag: 'Security', thumbText: 'A1', desc: 'Strong shield-inspired mark with modern typography.', img: null },
+      { id: 'logo-02', title: 'Sentinel', tag: 'Security', thumbText: 'S2', desc: 'Minimal guard emblem for authority and trust.', img: null },
+      { id: 'logo-03', title: 'BlackWing', tag: 'Secure ID', thumbText: 'B3', desc: 'Abstract wing forming a secure crest.', img: null },
+      { id: 'logo-04', title: 'Cipher', tag: 'Tech', thumbText: 'C4', desc: 'Geometric lock mark for tech & protection.', img: null },
+      { id: 'logo-05', title: 'Fortis', tag: 'Corporate', thumbText: 'F5', desc: 'Bold initials with a protective enclosure.', img: null },
+      { id: 'logo-06', title: 'Vanguard', tag: 'Security', thumbText: 'V6', desc: 'Modern badge inspired by traditional crests.', img: null },
+    ];
+
+    /* ==========
+       Utilities & DOM population
+       ========= */
+    const grid = document.getElementById('grid');
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalClose = document.getElementById('modal-close');
+    const downloadBtn = document.getElementById('download-sample');
+    const requestSampleBtn = document.getElementById('request-sample');
+    const contactForm = document.getElementById('contact');
+    const contactFeedback = document.getElementById('contact-feedback');
+    const viewWorkBtn = document.getElementById('view-work');
+    const sendSampleBtn = document.getElementById('send-sample');
+
+    // Create cards
+    function createCard(item){
+      const el = document.createElement('article');
+      el.className = 'card';
+      el.tabIndex = 0;
+      el.setAttribute('role','button');
+      el.dataset.id = item.id;
+      el.innerHTML = `
+        <div class="thumb" aria-hidden="true">${item.thumbText}</div>
+        <div class="meta">
+          <div>
+            <div class="title">${item.title}</div>
+            <div class="tag">${item.tag}</div>
+          </div>
+        </div>
+      `;
+      el.addEventListener('click', ()=> openModal(item));
+      el.addEventListener('keypress', (e)=> { if(e.key === 'Enter') openModal(item); });
+      return el;
+    }
+
+    portfolioItems.forEach(i => grid.appendChild(createCard(i)));
+
+    // Open modal with item data
+    function openModal(item){
+      modalImg.textContent = item.thumbText; // replace with image if available
+      modalTitle.textContent = item.title;
+      modalDesc.textContent = item.desc;
+      modal.dataset.current = item.id;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      // focus for keyboard users
+      modalClose.focus();
+    }
+
+    function closeModal(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      delete modal.dataset.current;
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
+
+    // Download behavior (demo: create a simple SVG/PNG in-memory)
+    downloadBtn.addEventListener('click', ()=> {
+      const id = modal.dataset.current || 'sample';
+      // Create a simple SVG as a demo image
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200">
+          <rect width="100%" height="100%" fill="#071726"/>
+          <text x="50%" y="50%" fill="#20c997" font-size="140" text-anchor="middle" font-family="Arial" dy=".36em">${id}</text>
+        </svg>`;
+      const blob = new Blob([svg], {type: 'image/svg+xml'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = id + '.svg';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // "Send sample" — will prefill contact message (demo: shows text in contact feedback)
+    requestSampleBtn.addEventListener('click', ()=> {
+      const id = modal.dataset.current || 'sample';
+      const nameField = document.getElementById('name');
+      const emailField = document.getElementById('email');
+      const messageField = document.getElementById('message');
+
+      // Prefill a helpful message the user can send
+      messageField.value = `Hi — I'd like to request a full-resolution sample of the logo "${modalTitle.textContent}". Please send the sample to this email. Thank you.`;
+
+      // bring focus to form
+      emailField.focus();
+      closeModal();
+      contactFeedback.textContent = 'Sample request prefilled — complete your contact details and press "Send Request".';
+    });
+
+    // Contact behavior (demo: not sending email; you can integrate with email service)
+    contactForm.addEventListener('submit',(e)=> {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if(!email){
+        contactFeedback.textContent = 'Please provide your email so I can send the sample.';
+        return;
+      }
+
+      // Simulate sending
+      contactFeedback.textContent = 'Thank you — your request has been noted. I will email the sample to ' + email + ' (demo).';
+      contactForm.reset();
+      setTimeout(()=> contactFeedback.textContent = '', 7000);
+    });
+
+    // Clear form
+    document.getElementById('clear').addEventListener('click', ()=> {
+      contactForm.reset();
+      contactFeedback.textContent = '';
+    });
+
+    // Quick navigation
+    viewWorkBtn.addEventListener('click', ()=> document.getElementById('portfolio').scrollIntoView({behavior:'smooth'}));
+    sendSampleBtn.addEventListener('click', ()=> {
+      // If user has no business yet: we prefill a friendly message they can send to Black Swan
+      const sampleMessage = `Hello Black Swan Security, I’m a designer and I’ve prepared a logo concept that I believe suits your firm. If you’re interested, I can send a sample for review. — Carmillia Designs`;
+      document.getElementById('message').value = sampleMessage;
+      document.getElementById('email').focus();
+      contactFeedback.textContent = 'Message prefilled — add your email and press "Send Request".';
+    });
+
+    // Accessibility improvements: trap focus inside modal while open (basic)
+    document.addEventListener('focus', function(e){
+      if(modal.classList.contains('open') && !modal.contains(e.target)){
+        e.stopPropagation();
+        modalClose.focus();
+      }
+    }, true);
+  </script>
+</body>
+</html>
